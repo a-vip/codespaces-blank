@@ -1,9 +1,16 @@
 import hashlib
+import importlib.util
 import json
+from pathlib import Path
 
 import pytest
 
-from scripts import refresh_real_data
+REFRESH_SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "refresh_real_data.py"
+SPEC = importlib.util.spec_from_file_location("refresh_real_data", REFRESH_SCRIPT)
+if SPEC is None or SPEC.loader is None:
+    raise RuntimeError(f"Cannot load source refresh script from {REFRESH_SCRIPT}.")
+refresh_real_data = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(refresh_real_data)
 
 
 def _write_snapshot(tmp_path, monkeypatch):
