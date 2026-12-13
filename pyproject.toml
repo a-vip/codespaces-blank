@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-research-observatory"
+version = "0.1.0"
+description = "A reproducible, evidence-first platform for studying AI and society."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Aviperera Research" }]
+dependencies = [
+  "numpy>=2.0,<3.0",
+  "pandas>=2.2,<4.0",
+  "scipy>=1.13,<2.0",
+  "PyYAML>=6.0,<7.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0,<9.0", "ruff>=0.9,<1.0"]
+site = ["mkdocs>=1.6,<2.0", "mkdocs-material>=9.5,<10.0"]
+
+[project.scripts]
+ai-research = "ai_research_observatory.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".deps", "build", "dist", "site"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

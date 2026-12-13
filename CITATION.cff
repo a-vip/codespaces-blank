@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, cite the repository and include the exact release and data sources."
+title: "AI Research Observatory"
+type: software
+authors:
+  - family-names: Perera
+    given-names: Aviperera
+version: 0.1.0
+date-released: 2026-12-13
+url: https://github.com/a-vip/ai-research-observatory
+license: MIT

@@ -1,0 +1,43 @@
+project:
+  name: "AI Adoption and Productivity — Demonstration"
+  status: "Synthetic demonstration; not empirical evidence"
+
+sources:
+  - fictional-ai-adoption-cross-section
+
+join_keys:
+  - observation_id
+
+correlations:
+  variables:
+    - ai_adoption
+    - productivity_index
+    - digital_access
+    - year
+
+hypotheses:
+  - id: demo-adjusted-adoption-association
+    treatment: ai_adoption
+    outcome: productivity_index
+    covariates:
+      - digital_access
+      - year
+    primary: true
+    rationale: >-
+      Demonstrate a predeclared adjusted observational estimate in synthetic cross-sectional data.
+
+causal_assumptions:
+  - "Conditional exchangeability given the pre-treatment adjustment set; untestable from these data."
+  - "Consistency and no interference between independently generated observations."
+  - "Positivity and adequate treatment overlap within the target population."
+  - "The linear conditional-mean model is correctly specified, with no important treatment interactions."
+  - "Covariates are measured without material error and are not post-treatment variables."
+  - "The demonstration dataset is fictional; these assumptions do not establish external validity."
+
+analysis:
+  minimum_n: 30
+  confidence: 0.95
+  random_seed: 2026
+  bootstrap_replicates: 1000
+  fdr_alpha: 0.05
+  minimum_interesting_correlation: 0.3
