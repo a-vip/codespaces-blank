@@ -15,6 +15,15 @@ correlations:
     - digital_access
     - year
 
+viewer:
+  publish_data: true
+  variables:
+    - year
+    - digital_access
+    - ai_adoption
+    - productivity_index
+  max_rows: 1000
+
 hypotheses:
   - id: demo-adjusted-adoption-association
     treatment: ai_adoption

@@ -17,6 +17,8 @@ generates a research report and static publication site.
 - Binary-treatment linear standardization with HC3 standard errors, bootstrap intervals, and
   marginal overlap diagnostics.
 - JSON and human-readable Markdown outputs, provenance hashes, and a MkDocs publication site.
+- A browser-based research studio with an adjustable multidimensional scatterplot, filtered data
+  table, association matrix, download button, and a guided, keyboard-accessible slide story.
 - Tests, linting, weekly GitHub Actions, GitHub Pages deployment, contribution and submission
   guidance, and research-question prompts.
 
@@ -41,6 +43,12 @@ deterministic, fictional cross-section with:
 python scripts/generate_demo_data.py
 ```
 
+The [research studio](docs/studio.md) reads the report and a deliberately restricted data export.
+Only columns named in `viewer.variables` are published, and every selected source must explicitly
+declare `public_data: true` after redistribution rights are checked. The plan applies a row cap.
+If any source is not approved for public redistribution, the pipeline fails rather than publishing
+its rows. The synthetic fixture is approved for the demo.
+
 The command accepts `--catalog`, `--plan`, `--output`, and `--project-root` for custom projects.
 
 ## Add and combine datasets
@@ -50,6 +58,10 @@ Add a source to `config/sources.yml` with an ID, `format: csv`, exactly one of `
 Every selected source must contain the same declared, unique, non-null `join_keys`. The pipeline
 uses strict one-to-one inner joins and reports missing values and the joined-data fingerprint.
 Conflicting non-key column names are prefixed with their source ID.
+To publish a source's rows in the browser, explicitly set `public_data: true` only after confirming
+that public redistribution is permitted. Then configure `viewer.variables` and `viewer.max_rows` in
+the plan; export only non-sensitive fields required for exploration. This flag is a deliberate
+human authorization, not an automated license interpretation.
 
 Public HTTPS CSV URLs are limited to 100 MiB per download. Private/gated datasets, secrets, and
 arbitrary archive extraction are intentionally unsupported. Check redistribution rights and
@@ -70,17 +82,15 @@ manuscript or policy recommendation.
 ## Publish at `aviperera.com`
 
 The static site and weekly GitHub Actions workflow are configured for
-[aviperera.com](https://aviperera.com/). To activate:
+[aviperera.com](https://aviperera.com/) and the public
+[a-vip/ai-research-observatory repository](https://github.com/a-vip/ai-research-observatory).
+Select **GitHub Actions** under repository **Settings → Pages**, then configure the custom domain's
+DNS using GitHub Pages' current instructions. Once HTTPS is available, enable HTTPS enforcement.
+The **Publish research site** workflow runs on pushes to `main`, weekly, or by manual dispatch.
 
-1. Create the public repository `a-vip/ai-research-observatory` and push this project to its `main`
-   branch (or update the workflow and `mkdocs.yml` if using a different repository name).
-2. Select **GitHub Actions** under repository **Settings → Pages**.
-3. Configure and verify the custom domain's DNS using GitHub Pages' current instructions.
-4. Confirm HTTPS enforcement, then run **Publish research site** from the Actions tab.
-
-DNS and domain ownership cannot be configured from this source tree. Deployment starts only after
-the public repository and GitHub Pages settings exist. Review the [publication workflow](docs/publication-workflow.md)
-before citing or submitting any generated analysis.
+The workflow builds the website; DNS and domain ownership remain separate domain-provider settings.
+Review the [publication workflow](docs/publication-workflow.md) before citing or submitting any
+generated analysis.
 
 ## License and citations
 

@@ -39,6 +39,19 @@ The default catalog and plan use deterministic fictional independent observation
 6. Run the tests and inspect every report section, especially coverage, missing values, join
    attrition, and overlap diagnostics.
 
+## Publish data to the browser studio
+
+The [interactive research studio](studio.md) reads a static CSV export. For safety, that export is
+disabled by default for new source catalogs. Every selected catalog entry must explicitly set
+`public_data: true`; first confirm that the dataset license and source terms permit the specific
+public redistribution. This flag records a human review; it does not interpret a license.
+
+The analysis plan's `viewer` section must list the exact public columns and a positive `max_rows`
+cap. Join keys and all other unlisted columns are omitted from the site export. Never include
+personal, confidential, gated, or otherwise sensitive information. If any selected source has not
+been approved, the pipeline stops instead of quietly publishing its data. Run a fresh pipeline
+after changing these settings and review both the JSON report and exported CSV before deployment.
+
 Example source entry:
 
 ```yaml
@@ -46,6 +59,7 @@ Example source entry:
   format: csv
   url: https://data.example.org/indicator.csv
   license: CC-BY-4.0
+  public_data: false
   citation: "Provider, Indicator title, release date, URL"
 ```
 
@@ -64,12 +78,11 @@ the software license.
 
 ## GitHub Pages and `aviperera.com`
 
-1. Create/push the public repository as `a-vip/ai-research-observatory` (or update `repo_url` and
-   the workflow if you select another name).
+1. Push changes to the public [a-vip/ai-research-observatory repository](https://github.com/a-vip/ai-research-observatory).
 2. In repository **Settings → Pages**, select **GitHub Actions** as the build and deployment source.
 3. Configure the DNS records required by GitHub Pages for `aviperera.com`, then verify the domain
    in repository Pages settings. DNS records vary; use GitHub's current domain instructions.
-4. Keep HTTPS enforcement enabled. The deploy workflow builds the site and publishes the latest
+4. Keep HTTPS enforcement enabled when it becomes available. The deploy workflow builds the site and publishes the latest
    generated report on pushes to `main`, weekly scheduled runs, and manual dispatch.
 
 The first Pages deployment cannot be completed until the repository exists and its Pages/DNS

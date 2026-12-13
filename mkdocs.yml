@@ -14,6 +14,7 @@ theme:
 
 nav:
   - Home: index.md
+  - Research studio: studio.md
   - Latest research run: reports/latest.md
   - Methods and standards: methods.md
   - Research agenda: research-agenda.md
@@ -24,6 +25,9 @@ strict: true
 
 plugins:
   - search
+
+extra_css:
+  - assets/research-studio.css
 
 extra:
   social:

@@ -50,6 +50,43 @@ def _validate_analysis_config(plan: dict[str, Any]) -> dict[str, Any]:
     return settings
 
 
+def _viewer_config(plan: dict[str, Any], frame: pd.DataFrame, sources: list[dict]) -> dict:
+    config = plan.get("viewer", {})
+    if not isinstance(config, dict):
+        raise AnalysisError("'viewer' must be a mapping.")
+    enabled = config.get("publish_data", False)
+    if not isinstance(enabled, bool):
+        raise AnalysisError("'viewer.publish_data' must be true or false.")
+    if not enabled:
+        return {"available": False, "reason": "Data export is disabled in the research plan."}
+    if any(not source["public_data"] for source in sources):
+        raise AnalysisError(
+            "The interactive data viewer requires every selected source to declare "
+            "'public_data: true' after license and redistribution review."
+        )
+    columns = config.get("variables")
+    if (
+        not isinstance(columns, list)
+        or not columns
+        or any(not isinstance(column, str) or not column for column in columns)
+    ):
+        raise AnalysisError("'viewer.variables' must be a non-empty list of column names.")
+    if len(columns) != len(set(columns)):
+        raise AnalysisError("'viewer.variables' must not contain duplicate columns.")
+    missing = [column for column in columns if column not in frame.columns]
+    if missing:
+        raise AnalysisError(f"Unknown viewer variables: {', '.join(missing)}.")
+    max_rows = config.get("max_rows", 10_000)
+    if not isinstance(max_rows, int) or isinstance(max_rows, bool) or max_rows < 1:
+        raise AnalysisError("'viewer.max_rows' must be a positive integer.")
+    if len(frame) > max_rows:
+        raise AnalysisError(
+            f"Joined data has {len(frame)} rows, above viewer.max_rows ({max_rows}); "
+            "raise the explicit cap or reduce the public export."
+        )
+    return {"available": True, "columns": columns, "row_count": int(len(frame))}
+
+
 def _markdown_report(result: dict[str, Any]) -> str:
     config = result["settings"]
     lines = [
@@ -60,8 +97,8 @@ def _markdown_report(result: dict[str, Any]) -> str:
         "> This automated report is a research aid, not a causal verdict or "
         "publication-ready claim.",
         "",
-        f"Generated: {result['generated_at']}  ",
-        f"Plan SHA-256: `{result['provenance']['plan_sha256']}`  ",
+        f"- Generated: {result['generated_at']}",
+        f"- Plan SHA-256: `{result['provenance']['plan_sha256']}`",
         f"Joined-data fingerprint: `{result['provenance']['joined_data_sha256']}`",
         "",
         "## At a glance",
@@ -71,6 +108,8 @@ def _markdown_report(result: dict[str, Any]) -> str:
         f"- Source datasets: {len(result['sources'])}",
         f"- Exploratory association tests: {len(result['correlations'])}",
         f"- Predeclared adjusted hypotheses: {len(result['causal_estimates'])}",
+        f"- Interactive data viewer: "
+        f"{'available' if result['viewer']['available'] else 'disabled'}",
         f"- Confidence level: {config['confidence']:.0%}",
         f"- False-discovery rate target: {config['fdr_alpha']:.0%}",
         "",
@@ -226,6 +265,7 @@ def run_pipeline(catalog_path: Path, plan_path: Path, project_root: Path, output
         settings["bootstrap_replicates"],
         settings["confidence"],
     )
+    viewer = _viewer_config(plan, frame, provenance)
     leads = []
     for row in correlations:
         if (
@@ -268,6 +308,7 @@ def run_pipeline(catalog_path: Path, plan_path: Path, project_root: Path, output
         "data_quality": quality,
         "correlations": correlations,
         "causal_estimates": causal_estimates,
+        "viewer": viewer,
         "causal_assumptions": plan.get("causal_assumptions", []),
         "research_leads": leads,
         "provenance": {
@@ -283,6 +324,11 @@ def run_pipeline(catalog_path: Path, plan_path: Path, project_root: Path, output
         },
     }
     output_dir.mkdir(parents=True, exist_ok=True)
+    viewer_path = output_dir / "latest-data.csv"
+    if viewer["available"]:
+        frame[viewer["columns"]].to_csv(viewer_path, index=False)
+    else:
+        viewer_path.unlink(missing_ok=True)
     (output_dir / "latest.json").write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8"
     )

@@ -20,6 +20,10 @@ causal story.
 [download its structured JSON](reports/latest.json). The checked-in report is a synthetic
 demonstration; it is not evidence about real AI systems, workers, institutions, or countries.
 
+Open the [interactive research studio](studio.md) to explore its explicitly published rows,
+change plot dimensions, inspect the correlation map, download a filtered view, or follow a guided
+story through the report.
+
 ## Start here
 
 1. Read the [methods and evidence standards](methods.md).

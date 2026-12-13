@@ -120,6 +120,7 @@ def load_joined_sources(
                 "id": source_id,
                 "citation": source["citation"],
                 "license": source["license"],
+                "public_data": source.get("public_data", False),
                 "row_count": int(len(frame)),
                 "url": source.get("url"),
                 "path": source.get("path"),

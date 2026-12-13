@@ -39,5 +39,7 @@ def load_catalog(path: Path) -> dict[str, dict[str, Any]]:
             raise CatalogError(f"Source '{source_id}' path must be a non-empty string.")
         if url is not None and (not isinstance(url, str) or not url.strip()):
             raise CatalogError(f"Source '{source_id}' URL must be a non-empty string.")
+        if not isinstance(source.get("public_data", False), bool):
+            raise CatalogError(f"Source '{source_id}' 'public_data' must be true or false.")
         catalog[source_id] = source
     return catalog
