@@ -60,6 +60,7 @@ def correlation_analysis(
     minimum_n: int,
     confidence: float,
     seed: int,
+    group_by: str | None = None,
 ) -> list[dict]:
     if len(variables) < 2:
         raise AnalysisError("At least two correlation variables must be selected.")
@@ -68,31 +69,40 @@ def correlation_analysis(
     missing = [column for column in variables if column not in frame.columns]
     if missing:
         raise AnalysisError(f"Unknown correlation variables: {', '.join(missing)}.")
+    if group_by is not None and group_by not in frame.columns:
+        raise AnalysisError(f"Unknown correlation grouping variable: {group_by}.")
+    if group_by in variables:
+        raise AnalysisError(
+            "The correlation grouping variable cannot also be an analysis variable."
+        )
     results = []
-    for left_index, left in enumerate(variables):
-        for right in variables[left_index + 1 :]:
-            pair = (
-                frame[[left, right]]
-                .apply(pd.to_numeric, errors="coerce")
-                .replace([np.inf, -np.inf], np.nan)
-                .dropna()
-            )
-            x = pair[left].to_numpy(dtype=float)
-            y = pair[right].to_numpy(dtype=float)
-            if len(pair) < minimum_n:
-                continue
-            if np.ptp(x) == 0 or np.ptp(y) == 0:
-                continue
-            for method in ("pearson", "spearman"):
-                result = stats.pearsonr(x, y) if method == "pearson" else stats.spearmanr(x, y)
-                coefficient = float(result.statistic)
-                interval = (
-                    _pearson_ci(coefficient, len(pair), confidence)
-                    if method == "pearson"
-                    else _spearman_ci(x, y, confidence, seed + len(results))
+    groups = (
+        [(None, frame)]
+        if group_by is None
+        else frame.groupby(group_by, sort=True, dropna=True)
+    )
+    for group_value, group_frame in groups:
+        for left_index, left in enumerate(variables):
+            for right in variables[left_index + 1 :]:
+                pair = (
+                    group_frame[[left, right]]
+                    .apply(pd.to_numeric, errors="coerce")
+                    .replace([np.inf, -np.inf], np.nan)
+                    .dropna()
                 )
-                results.append(
-                    {
+                x = pair[left].to_numpy(dtype=float)
+                y = pair[right].to_numpy(dtype=float)
+                if len(pair) < minimum_n or np.ptp(x) == 0 or np.ptp(y) == 0:
+                    continue
+                for method in ("pearson", "spearman"):
+                    result = stats.pearsonr(x, y) if method == "pearson" else stats.spearmanr(x, y)
+                    coefficient = float(result.statistic)
+                    interval = (
+                        _pearson_ci(coefficient, len(pair), confidence)
+                        if method == "pearson"
+                        else _spearman_ci(x, y, confidence, seed + len(results))
+                    )
+                    row = {
                         "x": left,
                         "y": right,
                         "method": method,
@@ -102,7 +112,10 @@ def correlation_analysis(
                         "ci_high": interval[1],
                         "p_value": float(result.pvalue),
                     }
-                )
+                    if group_by is not None:
+                        row["group_by"] = group_by
+                        row["group"] = str(group_value)
+                    results.append(row)
     adjusted = benjamini_hochberg([row["p_value"] for row in results])
     for row, p_adjusted in zip(results, adjusted, strict=True):
         row["p_adjusted"] = p_adjusted

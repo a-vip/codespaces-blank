@@ -311,22 +311,40 @@
   }
 
   function renderMatrix() {
+    const availableCorrelations = state.report.correlations.filter((item) =>
+      item.method === "pearson"
+        && state.numericFields.includes(item.x)
+        && state.numericFields.includes(item.y));
+    const years = [...new Set(availableCorrelations.map((item) => item.group))]
+      .filter((year) => year !== undefined)
+      .sort((left, right) => Number(left) - Number(right));
+    if (years.length) {
+      const currentYear = byId("correlation-year").value;
+      initializeSelect(
+        "correlation-year",
+        years.map((year) => ({ value: year, label: year })),
+        years.includes(currentYear) ? currentYear : years[years.length - 1],
+      );
+      byId("correlation-year").onchange = () => {
+        renderMatrix();
+        renderResults();
+        renderSlides();
+      };
+    } else {
+      byId("correlation-year").replaceChildren();
+    }
+    const selectedYear = years.length ? byId("correlation-year").value : null;
+    const selectedCorrelations = availableCorrelations.filter((item) =>
+      selectedYear === null || item.group === selectedYear);
     const variables = [...new Set(
-      state.report.correlations
-        .filter((item) => item.method === "pearson"
-          && state.numericFields.includes(item.x)
-          && state.numericFields.includes(item.y))
-        .flatMap((item) => [item.x, item.y]),
+      selectedCorrelations.flatMap((item) => [item.x, item.y]),
     )];
     if (!variables.length) {
       byId("correlation-matrix").textContent = "No Pearson correlations are available in this report.";
       return;
     }
     const matrix = new Map();
-    for (const item of state.report.correlations.filter((entry) =>
-      entry.method === "pearson"
-        && state.numericFields.includes(entry.x)
-        && state.numericFields.includes(entry.y))) {
+    for (const item of selectedCorrelations) {
       matrix.set(`${item.x}\u0000${item.y}`, item.estimate);
       matrix.set(`${item.y}\u0000${item.x}`, item.estimate);
     }
@@ -339,7 +357,7 @@
       const color = value >= 0 ? `rgba(39,107,120,${0.12 + magnitude * 0.53})` : `rgba(197,107,66,${0.12 + magnitude * 0.53})`;
       return `<td><button class="studio-matrix-button" type="button" style="background:${color}" data-x="${escapeHtml(row)}" data-y="${escapeHtml(column)}" aria-label="${escapeHtml(row)} and ${escapeHtml(column)}: Pearson correlation ${formatNumber(value, 3)}; select to plot these variables">${formatNumber(value, 2)}</button></td>`;
     }).join("")}</tr>`).join("");
-    byId("correlation-matrix").innerHTML = `<table><caption>Pearson correlation matrix; select a value to plot the pair.</caption><thead>${header}</thead><tbody>${body}</tbody></table>`;
+    byId("correlation-matrix").innerHTML = `<table><caption>Pearson correlation matrix${selectedYear ? ` for ${escapeHtml(selectedYear)}` : ""}; select a value to plot the pair.</caption><thead>${header}</thead><tbody>${body}</tbody></table>`;
     byId("correlation-matrix").querySelectorAll(".studio-matrix-button").forEach((button) => {
       button.addEventListener("click", () => {
         byId("x-variable").value = button.dataset.x;
@@ -351,7 +369,10 @@
   }
 
   function makeSlides() {
-    const strongest = [...state.report.correlations]
+    const selectedYear = byId("correlation-year").value;
+    const yearCorrelations = state.report.correlations.filter((item) =>
+      !item.group_by || item.group === selectedYear);
+    const strongest = [...yearCorrelations]
       .filter((item) => item.method === "pearson")
       .sort((left, right) => Math.abs(right.estimate) - Math.abs(left.estimate))[0];
     const estimate = state.report.causal_estimates[0];
@@ -361,7 +382,7 @@
     const slides = [
       {
         title: "Begin with a small, honest map.",
-        body: `This report joins ${Number(state.report.data_quality.row_count).toLocaleString()} observations across ${state.report.sources.length} declared source${state.report.sources.length === 1 ? "" : "s"}. It also carries a warning worth keeping in view: ${state.report.project.status}. These are practice constellations, not stars charted in the real world.`,
+        body: `This report joins ${Number(state.report.data_quality.row_count).toLocaleString()} country-year observations from ${state.report.sources.length} official Eurostat and World Bank sources. It also carries a warning worth keeping in view: ${state.report.project.status}. These are aggregated national statistics, not individual company records.`,
         highlight: "A useful story starts by saying what the data are.",
       },
       {
@@ -372,7 +393,7 @@
       {
         title: "A relationship is an invitation, not an ending.",
         body: strongest
-          ? `In this generated example, the largest absolute Pearson association in the report is between ${topPair}: r = ${formatNumber(strongest.estimate)} (${strongest.p_adjusted < state.report.settings.fdr_alpha ? "passes" : "does not pass"} the configured false-discovery threshold after correction). Because the data are fictional, this is a demonstration of the instrument—not a discovery about AI.`
+          ? `For ${strongest.group_by ? ` ${strongest.group_by}=${strongest.group}` : "the analyzed observations"}, the largest absolute Pearson association shown is between ${topPair}: r = ${formatNumber(strongest.estimate)} (${strongest.p_adjusted < state.report.settings.fdr_alpha ? "passes" : "does not pass"} the configured false-discovery threshold after correction). This is a country-level exploratory pattern, not evidence about individual firms or a causal discovery.`
           : `The report has no Pearson associations to summarize. That absence tells us about this configured analysis, not every possible relationship.`,
         highlight: "Correlation cannot tell us why two measurements move together.",
       },
@@ -422,6 +443,7 @@
       cards.push(`<article class="studio-result-card"><h4>${escapeHtml(result.id)}</h4><p><strong>${escapeHtml(result.treatment)} → ${escapeHtml(result.outcome)}</strong></p><span class="studio-result-estimate">${formatNumber(result.estimate)} <span class="studio-caption">(${Math.round(state.report.settings.confidence * 100)}% interval ${formatNumber(result.ci_low_hc3)}–${formatNumber(result.ci_high_hc3)})</span></span><p>${Number(result.n).toLocaleString()} complete rows; BH-adjusted p = ${Number(result.p_adjusted).toExponential(2)}.</p><p>${escapeHtml(result.interpretation)}</p><p>Adjustment set: ${escapeHtml(result.covariates.join(", ") || "none declared")}.</p></article>`);
     }
     for (const result of [...state.report.correlations]
+      .filter((item) => !item.group_by || item.group === byId("correlation-year").value)
       .filter((item) => state.numericFields.includes(item.x) && state.numericFields.includes(item.y))
       .sort((a, b) => a.p_adjusted - b.p_adjusted)
       .slice(0, 4)) {
@@ -441,7 +463,11 @@
   function renderProvenance() {
     const sources = state.report.sources;
     byId("source-list").innerHTML = `<div class="studio-table-wrap"><table><caption>Sources used in this run</caption><thead><tr><th scope="col">Source</th><th scope="col">Rows supplied</th><th scope="col">Unmatched by join</th><th scope="col">License</th><th scope="col">Citation</th></tr></thead><tbody>${sources.map((source) => `<tr><th scope="row">${escapeHtml(source.id)}</th><td>${Number(source.row_count).toLocaleString()}</td><td>${Number(state.report.data_quality.unmatched_rows_by_source[source.id] || 0).toLocaleString()}</td><td>${escapeHtml(source.license)}</td><td>${escapeHtml(source.citation)}</td></tr>`).join("")}</tbody></table></div>`;
-    byId("provenance-summary").textContent = `Plan SHA-256: ${state.report.provenance.plan_sha256}. Joined-data SHA-256: ${state.report.provenance.joined_data_sha256}. Software ${state.report.provenance.software_version}; Python ${state.report.provenance.python_version}; random seed ${state.report.settings.random_seed}.`;
+    const snapshot = state.report.source_snapshot;
+    const freshness = snapshot?.refresh_state === "stale_verified_snapshot"
+      ? `STALE DATA WARNING: the API refresh failed. This report uses the last hash-verified official snapshot from ${snapshot.retrieved_at_utc}. `
+      : `Official data snapshot refreshed ${snapshot?.retrieved_at_utc || "date unavailable"} (${snapshot?.refresh_state || "status unavailable"}). `;
+    byId("provenance-summary").textContent = `${freshness}Plan SHA-256: ${state.report.provenance.plan_sha256}. Joined-data SHA-256: ${state.report.provenance.joined_data_sha256}. Software ${state.report.provenance.software_version}; Python ${state.report.provenance.python_version}; random seed ${state.report.settings.random_seed}.`;
   }
 
   function render() {
@@ -550,7 +576,7 @@
     bindEvents();
     render();
     setStatus(
-      `Research studio ready. ${state.rows.length.toLocaleString()} public rows loaded from the report's approved data export. ${report.project.status}`,
+      `${report.source_snapshot?.refresh_state === "stale_verified_snapshot" ? "STALE DATA WARNING: API refresh failed; showing the last hash-verified official data snapshot. " : ""}Research studio ready. ${state.rows.length.toLocaleString()} public rows loaded from the report's approved data export. ${report.project.status}`,
     );
   }
 

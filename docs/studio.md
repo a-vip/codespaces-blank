@@ -3,9 +3,9 @@
 <p class="studio-deck">A small observatory for looking at the same evidence from several angles. Change an axis, colour, point size, or time window; then inspect the records behind the picture.</p>
 
 <div class="studio-note" role="note">
-  <strong>Before you explore:</strong> this site currently contains a fictional teaching dataset,
-  not measurements of real AI systems or people. A pattern in a picture is a question to examine,
-  not proof of an explanation.
+  <strong>Before you explore:</strong> these are real, published country-level statistics from
+  Eurostat and the World Bank—not individual company records. A pattern in a picture is a question
+  to examine, not proof of an explanation.
 </div>
 
 ## Set the scene
@@ -76,14 +76,17 @@ whether either measurement captures what its name suggests.
 
 <section id="matrix-panel" class="studio-panel" aria-labelledby="matrix-heading" hidden>
   <h3 id="matrix-heading">Pairwise association map</h3>
-  <p class="studio-caption">Pearson correlation coefficients. Choose a cell to set the scatterplot axes.</p>
+  <label for="correlation-year">Survey year
+    <select id="correlation-year" aria-label="Year used in the correlation matrix"></select>
+  </label>
+  <p class="studio-caption">Pearson correlation coefficients for the selected year. Choose a cell to set the scatterplot axes.</p>
   <div id="correlation-matrix" class="studio-table-wrap"></div>
 </section>
 
 ## Follow the evidence: a short research story
 
 These slides are generated from the same report shown above. They are a guided tour through the
-synthetic example—not a claim about the world. Use the buttons, or the left and right arrow keys
+observations and their limits—not a causal story. Use the buttons, or the left and right arrow keys
 when the presentation itself has focus.
 
 <section id="presentation" class="studio-presentation" aria-label="Guided research presentation" tabindex="0" hidden>
@@ -96,14 +99,17 @@ when the presentation itself has focus.
   </div>
 </section>
 
-## What the registered analysis says
+## What the analysis says
 
-These estimates were computed by the reproducible analysis pipeline and are not recalculated by
-the browser. Read the interval as a range of estimates compatible with the model and sampling
-assumptions—not as a guarantee that the true value lies inside it.
+These summaries were computed by the reproducible analysis pipeline and are not recalculated by
+the browser. The scan analyzes each survey year separately, adjusts the full family of tests for
+multiple comparisons, and reports descriptive changes only for the same countries observed at both
+endpoints. A table cannot repair changes in survey design, missing values, or ecological confounding.
+Association cards follow the year selected above. The full report lists all eligible year-specific
+tests and their family-wide adjusted p-values.
 
 <section id="results-panel" class="studio-panel" aria-labelledby="results-heading" hidden>
-  <h3 id="results-heading">Declared analyses</h3>
+  <h3 id="results-heading">Automated pattern scan</h3>
   <div id="result-cards" class="studio-results"></div>
 </section>
 
@@ -111,7 +117,8 @@ assumptions—not as a guarantee that the true value lies inside it.
 
 The report snapshot below names its sources and licenses so a compelling picture never has to
 travel alone. Hashes let collaborators check whether the research plan or joined observations have
-changed between runs.
+changed between runs. A stale-snapshot warning means a scheduled API refresh failed and the workflow
+served the last hash-verified real observations instead.
 
 <section class="studio-panel" aria-labelledby="provenance-heading">
   <h3 id="provenance-heading">Source trail and reproducibility</h3>

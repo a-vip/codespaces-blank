@@ -26,3 +26,22 @@ def test_correlation_analysis_reports_effect_interval_and_fdr():
 def test_correlation_analysis_rejects_unknown_variables():
     with pytest.raises(AnalysisError, match="Unknown correlation variables"):
         correlation_analysis(pd.DataFrame({"x": range(40)}), ["x", "missing"], 30, 0.95, 1)
+
+
+def test_correlation_analysis_stratifies_results_and_adjusts_full_family():
+    frame = pd.DataFrame(
+        {
+            "year": [2021] * 30 + [2023] * 30,
+            "x": np.arange(60),
+            "y": np.arange(60) + np.sin(np.arange(60)),
+        }
+    )
+
+    results = correlation_analysis(frame, ["x", "y"], 20, 0.95, 7, group_by="year")
+
+    assert {(row["group_by"], row["group"], row["n"]) for row in results} == {
+        ("year", "2021", 30),
+        ("year", "2023", 30),
+    }
+    assert len(results) == 4
+    assert all(0 <= row["p_adjusted"] <= 1 for row in results)

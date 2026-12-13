@@ -1,11 +1,21 @@
 # Research agenda: questions to investigate
 
 These are prompts for study design—not findings, recommendations, or claims that an effect exists.
-For each project, define a population, unit of analysis, exposure, outcome, plausible confounders,
-source and license, preregistered primary test, and a credible disconfirming result.
+The current laboratory uses official country-level European enterprise survey estimates and World
+Bank indicators. For each follow-up, define a population, unit of analysis, exposure, outcome,
+plausible confounders, source and license, preregistered primary test, and a credible disconfirming
+result.
 
 ## Possible multidisciplinary directions
 
+- **Current measurable question:** Across European countries in the same survey year, how does the
+  reported share of enterprises using at least one AI technology vary with basic digital intensity,
+  internet access, GDP per capita (PPP), and national R&D expenditure? The association scan is
+  country-level and ecological, not a firm-level adoption study.
+- **Changes through time:** Does AI-use share increase among the same countries between survey
+  waves? Compare like with like, inspect the evolving questionnaire and coverage, and avoid
+  interpreting an unadjusted change as an AI effect. Digital intensity version 3 has a measurement
+  break/coverage gap in 2024; the report shows its missingness rather than filling it in.
 - **Work and organizations:** Do changes in task-level AI availability precede changes in job
   postings, wages, or task composition? Distinguish exposure from actual adoption and account for
   sector and regional trends.

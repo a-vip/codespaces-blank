@@ -13,16 +13,31 @@ Sources are combined with a one-to-one inner join; unmatched observations are ex
 collisions are prefixed with the source ID. This is intentionally strict: the analyst should
 resolve duplicate entities, time periods, units, and unmatched populations before the join.
 
+## Current laboratory data
+
+The current analysis joins annual Eurostat country percentages for enterprise AI use and basic
+digital intensity with World Bank GDP-per-capita (PPP), R&D, and internet-use indicators. The
+Eurostat enterprise population has at least 10 employed persons and uses the configured NACE
+activity coverage; it is not a census of all firms. World Bank indicators have different update
+cycles and country coverage. See the [contribution guide](contributing.md) and generated source
+snapshot for codes, citations, terms, provider update dates, and exact API requests. Digital
+intensity DII version 3 has no observations for 2024 in the current snapshot; this gap is preserved
+as missing rather than imputed.
+
 ## Exploratory associations
 
-The configured variable family is tested using Pearson and Spearman coefficients. Pearson
-intervals use the Fisher z transform; Spearman intervals use a seeded percentile bootstrap.
-Benjamini-Hochberg adjusted p-values are computed across the entire correlation-test family.
-Pairwise complete cases are used, so each result reports its own sample size. Constant or
-undersized pairs are omitted. Correlations describe co-movement only; no direction or mechanism
-is inferred. The current inferential procedures assume independent rows. Repeated measures,
-clustered sampling, serial dependence, or survey designs require appropriate design-aware estimators
-before p-values or intervals can be interpreted.
+The configured variable family is tested separately within each survey year using Pearson and
+Spearman coefficients. Pearson intervals use the Fisher z transform; Spearman intervals use a
+seeded percentile bootstrap. Benjamini-Hochberg adjusted p-values are computed across the entire
+pair/method/year test family. Pairwise complete cases are used, so each result reports its own
+sample size. Constant or undersized pairs are omitted. Correlations describe co-movement only; no
+direction or mechanism is inferred.
+
+Within-year intervals and p-values assume independent country observations. Countries may share
+regional, economic, and policy shocks, so this assumption is imperfect. Repeated country-years are
+not pooled into one cross-sectional test; clustered sampling, serial dependence, or survey designs
+would require design-aware estimators before p-values or intervals could be interpreted. National
+associations do not imply firm- or person-level associations (ecological fallacy).
 
 ## Observational estimates
 

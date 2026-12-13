@@ -1,0 +1,234 @@
+{
+  "project": "AI Research Observatory",
+  "refresh_state": "fresh",
+  "retrieved_at_utc": "2026-12-13T03:53:54.435158+00:00",
+  "coverage": {
+    "country_count": 33,
+    "years": [
+      2021,
+      2023,
+      2024,
+      2025
+    ],
+    "expected_country_years": 132
+  },
+  "country_code_crosswalk": {
+    "description": "Eurostat two-letter geo codes map to World Bank ISO-3 codes through the World Bank country API; EL maps to GR.",
+    "world_bank_countries_api": {
+      "url": "https://api.worldbank.org/v2/country/all?format=json&per_page=1000",
+      "total": 296
+    },
+    "countries": {
+      "AL": {
+        "name": "Albania",
+        "world_bank_iso3": "ALB"
+      },
+      "AT": {
+        "name": "Austria",
+        "world_bank_iso3": "AUT"
+      },
+      "BA": {
+        "name": "Bosnia and Herzegovina",
+        "world_bank_iso3": "BIH"
+      },
+      "BE": {
+        "name": "Belgium",
+        "world_bank_iso3": "BEL"
+      },
+      "BG": {
+        "name": "Bulgaria",
+        "world_bank_iso3": "BGR"
+      },
+      "CY": {
+        "name": "Cyprus",
+        "world_bank_iso3": "CYP"
+      },
+      "CZ": {
+        "name": "Czechia",
+        "world_bank_iso3": "CZE"
+      },
+      "DE": {
+        "name": "Germany",
+        "world_bank_iso3": "DEU"
+      },
+      "DK": {
+        "name": "Denmark",
+        "world_bank_iso3": "DNK"
+      },
+      "EE": {
+        "name": "Estonia",
+        "world_bank_iso3": "EST"
+      },
+      "EL": {
+        "name": "Greece",
+        "world_bank_iso3": "GRC"
+      },
+      "ES": {
+        "name": "Spain",
+        "world_bank_iso3": "ESP"
+      },
+      "FI": {
+        "name": "Finland",
+        "world_bank_iso3": "FIN"
+      },
+      "FR": {
+        "name": "France",
+        "world_bank_iso3": "FRA"
+      },
+      "HR": {
+        "name": "Croatia",
+        "world_bank_iso3": "HRV"
+      },
+      "HU": {
+        "name": "Hungary",
+        "world_bank_iso3": "HUN"
+      },
+      "IE": {
+        "name": "Ireland",
+        "world_bank_iso3": "IRL"
+      },
+      "IT": {
+        "name": "Italy",
+        "world_bank_iso3": "ITA"
+      },
+      "LT": {
+        "name": "Lithuania",
+        "world_bank_iso3": "LTU"
+      },
+      "LU": {
+        "name": "Luxembourg",
+        "world_bank_iso3": "LUX"
+      },
+      "LV": {
+        "name": "Latvia",
+        "world_bank_iso3": "LVA"
+      },
+      "ME": {
+        "name": "Montenegro",
+        "world_bank_iso3": "MNE"
+      },
+      "MT": {
+        "name": "Malta",
+        "world_bank_iso3": "MLT"
+      },
+      "NL": {
+        "name": "Netherlands",
+        "world_bank_iso3": "NLD"
+      },
+      "NO": {
+        "name": "Norway",
+        "world_bank_iso3": "NOR"
+      },
+      "PL": {
+        "name": "Poland",
+        "world_bank_iso3": "POL"
+      },
+      "PT": {
+        "name": "Portugal",
+        "world_bank_iso3": "PRT"
+      },
+      "RO": {
+        "name": "Romania",
+        "world_bank_iso3": "ROU"
+      },
+      "RS": {
+        "name": "Serbia",
+        "world_bank_iso3": "SRB"
+      },
+      "SE": {
+        "name": "Sweden",
+        "world_bank_iso3": "SWE"
+      },
+      "SI": {
+        "name": "Slovenia",
+        "world_bank_iso3": "SVN"
+      },
+      "SK": {
+        "name": "Slovakia",
+        "world_bank_iso3": "SVK"
+      },
+      "TR": {
+        "name": "T\u00fcrkiye",
+        "world_bank_iso3": "TUR"
+      }
+    }
+  },
+  "sources": {
+    "eurostat-ai-enterprise-use": {
+      "agency": "Eurostat",
+      "dataset_code": "isoc_eb_ai",
+      "dataset_label": "Artificial intelligence by size class of enterprise",
+      "indicator_code": "E_AI_TANY",
+      "unit": "PC_ENT",
+      "last_updated": "2026-06-15T11:00:00+0200",
+      "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?freq=A&size_emp=GE10&nace_r2=C10-S951_X_K&indic_is=E_AI_TANY&lang=en",
+      "citation": "Eurostat, Artificial intelligence by size class of enterprise (isoc_eb_ai, E_AI_TANY), accessed 2026-12-13T03:53:54.435184+00:00.",
+      "license": "Commission Decision 2011/833/EU on reuse of Commission documents; Eurostat dissemination guidance."
+    },
+    "eurostat-basic-digital-intensity": {
+      "agency": "Eurostat",
+      "dataset_code": "isoc_e_dii",
+      "dataset_label": "Digital Intensity by size class of enterprise",
+      "indicator_code": "E_DI3_GELO",
+      "unit": "PC_ENT",
+      "last_updated": "2026-02-27T11:00:00+0100",
+      "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_e_dii?freq=A&size_emp=GE10&nace_r2=C10-S951_X_K&indic_is=E_DI3_GELO&lang=en",
+      "citation": "Eurostat, Digital Intensity by size class of enterprise (isoc_e_dii, E_DI3_GELO), accessed 2026-12-13T03:53:54.435184+00:00.",
+      "license": "Commission Decision 2011/833/EU on reuse of Commission documents; Eurostat dissemination guidance."
+    },
+    "world-bank-gdp-per-capita": {
+      "agency": "World Bank",
+      "indicator_code": "NY.GDP.PCAP.PP.KD",
+      "indicator_name": "GDP per capita, PPP (constant 2021 international $)",
+      "last_updated": "2026-11-11",
+      "api_url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?format=json&date=2021%3A2025&per_page=20000",
+      "citation": "World Bank, World Development Indicators, NY.GDP.PCAP.PP.KD (GDP per capita, PPP (constant 2021 international $)), accessed 2026-12-13T03:53:54.435184+00:00.",
+      "license": "CC BY 4.0, subject to World Bank dataset metadata and third-party data notices."
+    },
+    "world-bank-research-development": {
+      "agency": "World Bank",
+      "indicator_code": "GB.XPD.RSDV.GD.ZS",
+      "indicator_name": "Research and development expenditure (% of GDP)",
+      "last_updated": "2026-11-11",
+      "api_url": "https://api.worldbank.org/v2/country/all/indicator/GB.XPD.RSDV.GD.ZS?format=json&date=2021%3A2025&per_page=20000",
+      "citation": "World Bank, World Development Indicators, GB.XPD.RSDV.GD.ZS (Research and development expenditure (% of GDP)), accessed 2026-12-13T03:53:54.435184+00:00.",
+      "license": "CC BY 4.0, subject to World Bank dataset metadata and third-party data notices."
+    },
+    "world-bank-internet-use": {
+      "agency": "World Bank",
+      "indicator_code": "IT.NET.USER.ZS",
+      "indicator_name": "Individuals using the Internet (% of population)",
+      "last_updated": "2026-11-11",
+      "api_url": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?format=json&date=2021%3A2025&per_page=20000",
+      "citation": "World Bank, World Development Indicators, IT.NET.USER.ZS (Individuals using the Internet (% of population)), accessed 2026-12-13T03:53:54.435184+00:00.",
+      "license": "CC BY 4.0, subject to World Bank dataset metadata and third-party data notices."
+    }
+  },
+  "files": {
+    "eurostat_ai_adoption.csv": {
+      "row_count": 132,
+      "non_missing_count": 131,
+      "sha256": "30fe05e959f9c0675c2f73755d05b0be4044574ecd1d4eb9b8d6181db03833d0"
+    },
+    "eurostat_digital_intensity.csv": {
+      "row_count": 132,
+      "non_missing_count": 94,
+      "sha256": "c32e2344772553a3fa7938dcd3b105c1c22d68e5b864797710164cfaa1790475"
+    },
+    "world_bank_gdp.csv": {
+      "row_count": 132,
+      "non_missing_count": 132,
+      "sha256": "b82db5a764f67947a1440cdc06e77b607e1eaab655eae861766ce9101ae800f0"
+    },
+    "world_bank_rd.csv": {
+      "row_count": 132,
+      "non_missing_count": 65,
+      "sha256": "6f013b01da5e6a45eb79136e2f9651869db2b8d56cc495138cb049810c99e506"
+    },
+    "world_bank_internet.csv": {
+      "row_count": 132,
+      "non_missing_count": 103,
+      "sha256": "f36cf136f9e377eb2dec5f3eb95ab002ad3b65a1025f5a727a2cb8a0bf04a25c"
+    }
+  }
+}

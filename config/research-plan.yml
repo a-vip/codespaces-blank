@@ -1,52 +1,50 @@
 project:
-  name: "AI Adoption and Productivity — Demonstration"
-  status: "Synthetic demonstration; not empirical evidence"
+  name: "European Enterprise AI Adoption: An Open-Data Laboratory"
+  status: "Exploratory analysis of official Eurostat and World Bank observations; not causal evidence"
 
 sources:
-  - fictional-ai-adoption-cross-section
+  - eurostat-ai-enterprise-use
+  - eurostat-basic-digital-intensity
+  - world-bank-gdp-per-capita
+  - world-bank-research-development
+  - world-bank-internet-use
 
 join_keys:
-  - observation_id
+  - country_code
+  - year
 
 correlations:
+  group_by: year
   variables:
-    - ai_adoption
-    - productivity_index
-    - digital_access
-    - year
+    - ai_enterprises_pct
+    - basic_digital_intensity_pct
+    - gdp_per_capita_usd
+    - rd_expenditure_pct_gdp
+    - internet_users_pct
 
 viewer:
   publish_data: true
   variables:
+    - country_code
+    - country_name
     - year
-    - digital_access
-    - ai_adoption
-    - productivity_index
+    - ai_enterprises_pct
+    - basic_digital_intensity_pct
+    - gdp_per_capita_usd
+    - rd_expenditure_pct_gdp
+    - internet_users_pct
   max_rows: 1000
 
-hypotheses:
-  - id: demo-adjusted-adoption-association
-    treatment: ai_adoption
-    outcome: productivity_index
-    covariates:
-      - digital_access
-      - year
-    primary: true
-    rationale: >-
-      Demonstrate a predeclared adjusted observational estimate in synthetic cross-sectional data.
-
-causal_assumptions:
-  - "Conditional exchangeability given the pre-treatment adjustment set; untestable from these data."
-  - "Consistency and no interference between independently generated observations."
-  - "Positivity and adequate treatment overlap within the target population."
-  - "The linear conditional-mean model is correctly specified, with no important treatment interactions."
-  - "Covariates are measured without material error and are not post-treatment variables."
-  - "The demonstration dataset is fictional; these assumptions do not establish external validity."
+hypotheses: []
 
 analysis:
-  minimum_n: 30
+  minimum_n: 15
   confidence: 0.95
   random_seed: 2026
   bootstrap_replicates: 1000
   fdr_alpha: 0.05
   minimum_interesting_correlation: 0.3
+  discovery:
+    time_column: year
+    entity_column: country_code
+    minimum_matched_entities: 15

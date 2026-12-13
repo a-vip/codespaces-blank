@@ -11,20 +11,24 @@ generates a research report and static publication site.
 
 The standalone site will be available at **[a-vip.github.io/codespaces-blank](https://a-vip.github.io/codespaces-blank/)** after the one-time Pages setting below. It is independent; it does not need to be embedded in or built into another website.
 
-> **Important:** The included data is fictional and exists only to verify the pipeline. It makes no
-> empirical claim about AI or society. Correlation is not causation; the causal module is an
-> assumption-bound observational estimator, not an identification oracle.
+> **Evidence boundary:** The laboratory now uses real observations from official Eurostat and
+> World Bank APIs. Its automatic scan proposes follow-up questions; it cannot establish a cause,
+> validate a measure, or certify a “new discovery.” The included official country statistics are
+> aggregated, sparse in some years, and not measurements of individual firms or people.
 
 ## What ships in this repository
 
 - A license- and citation-aware multi-source CSV catalog, with strict one-to-one joins.
-- A versioned analysis plan for exploratory correlations and predeclared hypotheses.
+- A versioned plan for year-stratified exploratory correlations; causal hypotheses remain empty
+  unless a defensible design is specified in a future study.
 - Pearson and Spearman coefficients, uncertainty intervals, and Benjamini-Hochberg correction.
-- Binary-treatment linear standardization with HC3 standard errors, bootstrap intervals, and
-  marginal overlap diagnostics.
+- An optional observational-estimation module, deliberately unused for the current country-level
+  descriptive study.
 - JSON and human-readable Markdown outputs, provenance hashes, and a MkDocs publication site.
 - A browser-based research studio with an adjustable multidimensional scatterplot, filtered data
   table, association matrix, download button, and a guided, keyboard-accessible slide story.
+- A scheduled open-data refresh, hash-verified fallback snapshot, country-year analysis, and
+  predeclared pattern scan with adjusted p-values and matched-country descriptive comparisons.
 - Tests, linting, weekly GitHub Actions, GitHub Pages deployment, contribution and submission
   guidance, and research-question prompts.
 
@@ -42,18 +46,20 @@ ruff check .
 mkdocs serve
 ```
 
-The report appears in `docs/reports/latest.md` and `docs/reports/latest.json`. Recreate the
-deterministic, fictional cross-section with:
+The report appears in `docs/reports/latest.md` and `docs/reports/latest.json`. Refresh the live
+official APIs and run the laboratory with:
 
 ```bash
-python scripts/generate_demo_data.py
+python scripts/refresh_real_data.py --allow-stale-on-error
+ai-research run
 ```
 
 The [research studio](docs/studio.md) reads the report and a deliberately restricted data export.
 Only columns named in `viewer.variables` are published, and every selected source must explicitly
 declare `public_data: true` after redistribution rights are checked. The plan applies a row cap.
 If any source is not approved for public redistribution, the pipeline fails rather than publishing
-its rows. The synthetic fixture is approved for the demo.
+its rows. The source refresh keeps an official last-known snapshot if an API is unavailable, marks
+the report `stale_verified_snapshot`, and never substitutes invented observations.
 
 The command accepts `--catalog`, `--plan`, `--output`, and `--project-root` for custom projects.
 
@@ -76,22 +82,24 @@ measurement definitions before adding data. See [contributing](docs/contributing
 
 ## Scientific safeguards
 
-The correlation family includes all configured variable pairs and both methods; its adjusted
-p-values use Benjamini-Hochberg. Each causal hypothesis must declare its adjustment set and a
-causal-assumptions statement. Estimates use a linear additive model; robust and bootstrap intervals
-do not repair unmeasured confounding, selection, poor overlap, or misspecification. Review the
-causal graph, define the estimand and target population, and test sensitivity before causal claims.
-Current inferential procedures assume independent observations; repeated-measure, clustered, and
-survey samples need design-aware methods. The automated report is an exploratory aid, not a
-manuscript or policy recommendation.
+Each year is analyzed as a country cross-section; all eligible pair/method/year tests share one
+Benjamini-Hochberg correction. Repeated years from the same country are not pooled into one
+independence-assuming test. Same-country changes are descriptive only. Country-level patterns can
+reflect measurement changes, missing coverage, economic structure, common shocks, or ecological
+confounding. No causal effect is estimated. Read the [methods and data definitions](docs/methods.md)
+before interpreting a result; the automated report is a research lead, not a manuscript or policy
+recommendation.
 
 ## GitHub Pages workflow
 
 The workflow tests the analysis, generates the report, and builds the site on pushes, pull requests,
-weekly runs, and manual dispatch. For free GitHub Pages hosting on this public repository, make this
-one-time setting: **Settings → Pages → Build and deployment → Source → GitHub Actions**. Until that
-setting is enabled, builds/tests still run successfully and the workflow displays a warning; the
-deployment job is skipped. Afterward, pushes to `main` and weekly/manual runs deploy the site.
+weekly runs, and manual dispatch. Scheduled runs fetch current Eurostat and World Bank data; if a
+provider has a temporary outage, the workflow uses the hash-verified real snapshot already in the
+repository and prominently marks it stale. For free GitHub Pages hosting on this public repository,
+make this one-time setting: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+Until that setting is enabled, builds/tests still run successfully and the workflow displays a
+warning; the deployment job is skipped. Afterward, pushes to `main` and weekly/manual runs deploy
+the site and current analysis.
 
 See the [publication workflow](docs/publication-workflow.md) before citing or submitting generated
 analysis.

@@ -1,24 +1,23 @@
 # AI Research Observatory
 
-An open, reproducible workspace for investigating how AI is developed, evaluated, adopted, and
-experienced across society. The project is designed to combine responsibly licensed datasets,
-make uncertainty visible, and generate auditable research leads—not to turn correlation into a
-causal story.
+An open, reproducible workspace for investigating real AI and society data. This first laboratory
+combines official Eurostat enterprise survey estimates and World Bank indicators to surface
+auditable research leads—not to turn correlation into a causal story.
 
 ## What this project does
 
-- Reads local or public CSV datasets declared in a provenance-aware catalog.
+- Refreshes official Eurostat and World Bank country-level datasets from their public APIs.
 - Joins sources only on keys explicitly selected in the research plan.
-- Runs preregistered binary-treatment observational estimates separately from exploratory
-  correlations, with uncertainty intervals and multiple-testing correction.
+- Runs year-stratified exploratory correlations with uncertainty intervals and family-wide
+  multiple-testing correction; same-country time changes remain descriptive.
 - Produces structured JSON, a readable Markdown report, and this publishable static website.
 - Records the plan hash, data fingerprint, citations, licenses, and analysis settings for each run.
 
 ## Latest run
 
 [Read the latest generated report](reports/latest.md) or
-[download its structured JSON](reports/latest.json). The checked-in report is a synthetic
-demonstration; it is not evidence about real AI systems, workers, institutions, or countries.
+[download its structured JSON](reports/latest.json). These real data are country-level aggregates,
+not observations of individual AI systems, workers, or companies.
 
 Open the [interactive research studio](studio.md) to explore its explicitly published rows,
 change plot dimensions, inspect the correlation map, download a filtered view, or follow a guided
