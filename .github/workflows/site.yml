@@ -25,8 +25,8 @@ jobs:
     outputs:
       pages_configured: ${{ steps.pages-state.outputs.configured }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -41,28 +41,35 @@ jobs:
       - name: Build the complete site
         run: mkdocs build --strict
       - name: Check GitHub Pages configuration
-        id: configure-pages
-        if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v5
-        continue-on-error: true
-      - name: Record Pages availability
         id: pages-state
-        if: always()
-        env:
-          CONFIGURE_PAGES_OUTCOME: ${{ steps.configure-pages.outcome }}
-          EVENT_NAME: ${{ github.event_name }}
-        run: |
-          if [ "$EVENT_NAME" = "pull_request" ]; then
-            echo "configured=false" >> "$GITHUB_OUTPUT"
-          elif [ "$CONFIGURE_PAGES_OUTCOME" = "success" ]; then
-            echo "configured=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "::warning title=GitHub Pages is not enabled::Tests and site build passed. Enable Pages with GitHub Actions in repository Settings, then rerun this workflow to publish."
-          fi
+        if: github.event_name != 'pull_request'
+        uses: actions/github-script@v9
+        with:
+          retries: 3
+          script: |
+            const { owner, repo } = context.repo;
+            try {
+              const { data: pages } = await github.rest.repos.getPages({ owner, repo });
+              if (pages.build_type !== "workflow") {
+                core.setOutput("configured", "false");
+                core.warning(
+                  `GitHub Pages uses "${pages.build_type}" instead of Actions. ` +
+                  "In repository Settings → Pages, select GitHub Actions."
+                );
+                return;
+              }
+              core.setOutput("configured", "true");
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              core.setOutput("configured", "false");
+              core.warning(
+                "GitHub Pages is not enabled. Tests and the site build passed. " +
+                "Select GitHub Actions in repository Settings → Pages, then rerun this workflow."
+              );
+            }
       - name: Upload Pages artifact
         if: steps.pages-state.outputs.configured == 'true'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
@@ -78,4 +85,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
