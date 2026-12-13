@@ -82,11 +82,18 @@ manuscript or policy recommendation.
 ## Publish at `aviperera.com`
 
 The static site and weekly GitHub Actions workflow are configured for
-[aviperera.com](https://aviperera.com/) and the public
-[a-vip/ai-research-observatory repository](https://github.com/a-vip/ai-research-observatory).
-Select **GitHub Actions** under repository **Settings → Pages**, then configure the custom domain's
-DNS using GitHub Pages' current instructions. Once HTTPS is available, enable HTTPS enforcement.
-The **Publish research site** workflow runs on pushes to `main`, weekly, or by manual dispatch.
+[aviperera.com](https://aviperera.com/) and are ready for a public
+`a-vip/ai-research-observatory` repository. If it does not exist yet, create it and push this
+branch:
+
+```bash
+gh repo create a-vip/ai-research-observatory --public --source=. --remote=observatory --push
+```
+
+Then select **GitHub Actions** under repository **Settings → Pages** and configure the custom
+domain's DNS using GitHub Pages' current instructions. Once HTTPS is available, enable HTTPS
+enforcement. The **Publish research site** workflow runs on pushes to `main`, weekly, or by manual
+dispatch.
 
 The workflow builds the website; DNS and domain ownership remain separate domain-provider settings.
 Review the [publication workflow](docs/publication-workflow.md) before citing or submitting any

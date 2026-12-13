@@ -78,7 +78,7 @@ the software license.
 
 ## GitHub Pages and `aviperera.com`
 
-1. Push changes to the public [a-vip/ai-research-observatory repository](https://github.com/a-vip/ai-research-observatory).
+1. Create the public `a-vip/ai-research-observatory` repository if needed, then push this branch.
 2. In repository **Settings → Pages**, select **GitHub Actions** as the build and deployment source.
 3. Configure the DNS records required by GitHub Pages for `aviperera.com`, then verify the domain
    in repository Pages settings. DNS records vary; use GitHub's current domain instructions.
