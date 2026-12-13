@@ -50,7 +50,7 @@ the data or the analysis plan.
 
   <details class="studio-details">
     <summary>What does this picture leave out?</summary>
-    <p>Changing axes can reveal or hide structure. A group can look different because of how it was measured, which rows are missing, or which observations made it into the dataset. This explorer does not         adjust for confounders or calculate a new statistical test. Use the precomputed estimates below for the declared analysis, and read the <a href="methods.md">methods and assumptions</a>.</p>
+    <p>Changing axes can reveal or hide structure. A group can look different because of how it was measured, which rows are missing, or which observations made it into the dataset. This explorer does not             adjust for confounders or calculate a new statistical test. Use the precomputed estimates below for the declared analysis, and read the <a href="../methods/">methods and assumptions</a>.</p>
   </details>
 
   <div class="studio-table-heading">

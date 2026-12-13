@@ -40,5 +40,7 @@ and record an analysis plan before interpreting results. The automated site labe
 reports as exploratory. It does not submit papers, make policy recommendations, or claim that an
 estimate is causal merely because a regression was fit.
 
-The website is configured for `aviperera.com`. A repository owner must connect the domain in
-GitHub Pages and configure its DNS before the first deployment; see the setup guide.
+The site is configured for free GitHub Pages at
+[`a-vip.github.io/codespaces-blank`](https://a-vip.github.io/codespaces-blank/), pending the
+one-time Pages setting described in the README. It is independent and does not need to be integrated
+into another website; a custom domain can be considered separately later.

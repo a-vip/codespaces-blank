@@ -1,9 +1,15 @@
 # AI Research Observatory
 
+[![Research site workflow](https://github.com/a-vip/codespaces-blank/actions/workflows/site.yml/badge.svg)](https://github.com/a-vip/codespaces-blank/actions/workflows/site.yml)
+
 A reproducible, evidence-first platform for exploring AI datasets and their relationships to
 economic, social, institutional, environmental, and technical measures. It ingests declared local
 or public CSV sources, validates provenance and joins, runs transparent statistical analyses, and
 generates a research report and static publication site.
+
+## View the free GitHub Pages site
+
+The standalone site will be available at **[a-vip.github.io/codespaces-blank](https://a-vip.github.io/codespaces-blank/)** after the one-time Pages setting below. It is independent; it does not need to be embedded in or built into another website.
 
 > **Important:** The included data is fictional and exists only to verify the pipeline. It makes no
 > empirical claim about AI or society. Correlation is not causation; the causal module is an
@@ -79,25 +85,16 @@ Current inferential procedures assume independent observations; repeated-measure
 survey samples need design-aware methods. The automated report is an exploratory aid, not a
 manuscript or policy recommendation.
 
-## Publish at `aviperera.com`
+## GitHub Pages workflow
 
-The static site and weekly GitHub Actions workflow are configured for
-[aviperera.com](https://aviperera.com/) and are ready for a public
-`a-vip/ai-research-observatory` repository. If it does not exist yet, create it and push this
-branch:
+The workflow tests the analysis, generates the report, and builds the site on pushes, pull requests,
+weekly runs, and manual dispatch. For free GitHub Pages hosting on this public repository, make this
+one-time setting: **Settings → Pages → Build and deployment → Source → GitHub Actions**. Until that
+setting is enabled, builds/tests still run successfully and the workflow displays a warning; the
+deployment job is skipped. Afterward, pushes to `main` and weekly/manual runs deploy the site.
 
-```bash
-gh repo create a-vip/ai-research-observatory --public --source=. --remote=observatory --push
-```
-
-Then select **GitHub Actions** under repository **Settings → Pages** and configure the custom
-domain's DNS using GitHub Pages' current instructions. Once HTTPS is available, enable HTTPS
-enforcement. The **Publish research site** workflow runs on pushes to `main`, weekly, or by manual
-dispatch.
-
-The workflow builds the website; DNS and domain ownership remain separate domain-provider settings.
-Review the [publication workflow](docs/publication-workflow.md) before citing or submitting any
-generated analysis.
+See the [publication workflow](docs/publication-workflow.md) before citing or submitting generated
+analysis.
 
 ## License and citations
 

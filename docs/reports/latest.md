@@ -3,7 +3,7 @@
 > **Evidence status:** Synthetic demonstration; not empirical evidence.
 > This automated report is a research aid, not a causal verdict or publication-ready claim.
 
-- Generated: 2026-12-13T03:33:17.543771+00:00
+- Generated: 2026-12-13T03:39:49.842142+00:00
 - Plan SHA-256: `f1699fe07876a1c3899854b0661afb5945d9f8af2dc316e64be060aa1be17a00`
 Joined-data fingerprint: `03ee50f64c437158ccb31e6b4c98e8bc7f683834325ba62429c67417dfbe3c8c`
 

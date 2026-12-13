@@ -1,0 +1,81 @@
+name: "Research site: validate and deploy"
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    outputs:
+      pages_configured: ${{ steps.pages-state.outputs.configured }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install project dependencies
+        run: python -m pip install --retries 5 --timeout 60 -e ".[dev,site]"
+      - name: Lint Python
+        run: ruff check .
+      - name: Run tests
+        run: pytest
+      - name: Generate the research report
+        run: ai-research run
+      - name: Build the complete site
+        run: mkdocs build --strict
+      - name: Check GitHub Pages configuration
+        id: configure-pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+        continue-on-error: true
+      - name: Record Pages availability
+        id: pages-state
+        if: always()
+        env:
+          CONFIGURE_PAGES_OUTCOME: ${{ steps.configure-pages.outcome }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          elif [ "$CONFIGURE_PAGES_OUTCOME" = "success" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=GitHub Pages is not enabled::Tests and site build passed. Enable Pages with GitHub Actions in repository Settings, then rerun this workflow to publish."
+          fi
+      - name: Upload Pages artifact
+        if: steps.pages-state.outputs.configured == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    if: needs.validate-build.outputs.pages_configured == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validate-build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

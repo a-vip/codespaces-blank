@@ -1,8 +1,8 @@
 site_name: AI Research Observatory
 site_description: Reproducible, evidence-first research on AI and society
-site_url: https://aviperera.com/
-repo_name: a-vip/ai-research-observatory
-repo_url: https://github.com/a-vip/ai-research-observatory
+site_url: https://a-vip.github.io/codespaces-blank/
+repo_name: a-vip/codespaces-blank
+repo_url: https://github.com/a-vip/codespaces-blank
 copyright: "© Aviperera Research. Reports identify source-specific licenses."
 
 theme:
@@ -32,4 +32,4 @@ extra_css:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/a-vip/ai-research-observatory
+      link: https://github.com/a-vip/codespaces-blank

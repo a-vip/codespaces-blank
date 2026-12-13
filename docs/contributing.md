@@ -76,15 +76,14 @@ for new behavior, disclose limitations, and avoid causal language beyond the des
 generated output and should be reviewed before being cited. Keep source licenses separate from
 the software license.
 
-## GitHub Pages and `aviperera.com`
+## Free GitHub Pages hosting
 
-1. Create the public `a-vip/ai-research-observatory` repository if needed, then push this branch.
-2. In repository **Settings → Pages**, select **GitHub Actions** as the build and deployment source.
-3. Configure the DNS records required by GitHub Pages for `aviperera.com`, then verify the domain
-   in repository Pages settings. DNS records vary; use GitHub's current domain instructions.
-4. Keep HTTPS enforcement enabled when it becomes available. The deploy workflow builds the site and publishes the latest
-   generated report on pushes to `main`, weekly scheduled runs, and manual dispatch.
+The site is configured as an independent, free GitHub Pages site at
+[`a-vip.github.io/codespaces-blank`](https://a-vip.github.io/codespaces-blank/); no custom domain or
+integration with another website is required.
 
-The first Pages deployment cannot be completed until the repository exists and its Pages/DNS
-settings are configured. The `docs/CNAME` file expresses the intended custom domain; it does not
-change DNS or prove domain ownership.
+For the first deployment, choose **Settings → Pages → Build and deployment → Source → GitHub
+Actions** once. The workflow tests, analyzes, and builds for pushes to `main`, pull requests, weekly
+runs, and manual dispatch. Before Pages is enabled, checks still finish successfully with a visible
+warning and deployment is skipped. After enabling Pages, rerun **Research site: validate and deploy**
+from the Actions tab. Its status badge is shown at the top of the README.
